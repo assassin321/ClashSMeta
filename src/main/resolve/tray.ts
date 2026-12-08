@@ -310,55 +310,6 @@ export const buildContextMenu = async (): Promise<Menu> => {
         await triggerFloatingWindow()
       }
     },
-    // { type: 'separator' },
-    // {
-    //   type: 'checkbox',
-    //   label: '自定义托盘菜单',
-    //   checked: useCustomTrayMenu,
-    //   click: async (item): Promise<void> => {
-    //     await patchAppConfig({ useCustomTrayMenu: item.checked })
-    //     ipcMain.emit('updateTrayMenu')
-    //   }
-    // },
-    { type: 'separator' },
-    {
-      type: 'checkbox',
-      label: '系统代理',
-      accelerator: triggerSysProxyShortcut,
-      checked: sysProxy.enable,
-      click: async (item): Promise<void> => {
-        const enable = item.checked
-        try {
-          await triggerSysProxy(enable, onlyActiveDevice)
-          await patchAppConfig({ sysProxy: { enable } })
-          mainWindow?.webContents.send('appConfigUpdated')
-          floatingWindow?.webContents.send('appConfigUpdated')
-        } finally {
-          ipcMain.emit('updateTrayMenu')
-        }
-      }
-    },
-    {
-      type: 'checkbox',
-      label: '虚拟网卡',
-      accelerator: triggerTunShortcut,
-      checked: tun?.enable ?? false,
-      click: async (item): Promise<void> => {
-        const enable = item.checked
-        try {
-          if (enable) {
-            await patchControledMihomoConfig({ tun: { enable }, dns: { enable: true } })
-          } else {
-            await patchControledMihomoConfig({ tun: { enable } })
-          }
-          mainWindow?.webContents.send('controledMihomoConfigUpdated')
-          floatingWindow?.webContents.send('controledMihomoConfigUpdated')
-          await restartCore()
-        } finally {
-          ipcMain.emit('updateTrayMenu')
-        }
-      }
-    },
     { type: 'separator' },
     {
       type: 'submenu',
@@ -408,6 +359,7 @@ export const buildContextMenu = async (): Promise<Menu> => {
         }
       ]
     },
+    { type: 'separator' },
     ...groupsMenu,
     { type: 'separator' },
     {
@@ -426,6 +378,55 @@ export const buildContextMenu = async (): Promise<Menu> => {
           }
         }
       })
+    },
+    // { type: 'separator' },
+    // {
+    //   type: 'checkbox',
+    //   label: '自定义托盘菜单',
+    //   checked: useCustomTrayMenu,
+    //   click: async (item): Promise<void> => {
+    //     await patchAppConfig({ useCustomTrayMenu: item.checked })
+    //     ipcMain.emit('updateTrayMenu')
+    //   }
+    // },
+    { type: 'separator' },
+    {
+      type: 'checkbox',
+      label: '系统代理',
+      accelerator: triggerSysProxyShortcut,
+      checked: sysProxy.enable,
+      click: async (item): Promise<void> => {
+        const enable = item.checked
+        try {
+          await triggerSysProxy(enable, onlyActiveDevice)
+          await patchAppConfig({ sysProxy: { enable } })
+          mainWindow?.webContents.send('appConfigUpdated')
+          floatingWindow?.webContents.send('appConfigUpdated')
+        } finally {
+          ipcMain.emit('updateTrayMenu')
+        }
+      }
+    },
+    {
+      type: 'checkbox',
+      label: '虚拟网卡',
+      accelerator: triggerTunShortcut,
+      checked: tun?.enable ?? false,
+      click: async (item): Promise<void> => {
+        const enable = item.checked
+        try {
+          if (enable) {
+            await patchControledMihomoConfig({ tun: { enable }, dns: { enable: true } })
+          } else {
+            await patchControledMihomoConfig({ tun: { enable } })
+          }
+          mainWindow?.webContents.send('controledMihomoConfigUpdated')
+          floatingWindow?.webContents.send('controledMihomoConfigUpdated')
+          await restartCore()
+        } finally {
+          ipcMain.emit('updateTrayMenu')
+        }
+      }
     },
     { type: 'separator' },
     {
