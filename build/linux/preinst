@@ -65,7 +65,7 @@ wait_service_stopped() {
     return 1
 }
 
-stop_clashsmeta_service_if_running() {
+stop_sparkle_service_if_running() {
     if ! service_is_running; then
         return
     fi
@@ -89,6 +89,6 @@ stop_clashsmeta_service_if_running() {
     exit 1
 }
 
-stop_clashsmeta_service_if_running
+stop_sparkle_service_if_running
 
 exit 0

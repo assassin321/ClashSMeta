@@ -249,7 +249,7 @@ export function createMainWindowStateManager(): WindowStateManager {
   return createWindowStateManager({
     file: 'window-state.json',
     defaultWidth: 800,
-    defaultHeight: 600,
+    defaultHeight: 700,
     waitForSavedDisplay: process.platform === 'win32'
   })
 }

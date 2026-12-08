@@ -13,10 +13,10 @@ const latest = {
 }
 
 if (process.env.SKIP_CHANGELOG !== '1') {
-  changelog += '\n>**注意：** 如果软件无法正常双击打开，请右键以管理员身份运行。\n\n'
+  changelog += '\n>**注意：** 使用软件的TUN Mode和Global Mode等高级功能需要获取管理员权限，没有进行提权配置则软件的某些功能不可用，运行install-elevate-task.bat以获取权限，运行uninstall-elevate-task.bat以取消授权。\n\n'
   changelog += '\n### 下载地址：\n\n#### Windows10/11：\n\n'
   changelog += `- 安装版：[64 位](${downloadUrl}/clashsmeta-windows-${version}-x64-setup.exe) | [ARM64](${downloadUrl}/clashsmeta-windows-${version}-arm64-setup.exe)\n\n`
-  changelog += '\n#### macOS 11+:\n\n'
+  changelog += '\n#### macOS 13+:\n\n'
   changelog += `- PKG：[Intel](${downloadUrl}/clashsmeta-macos-${version}-x64.pkg) | [Apple Silicon](${downloadUrl}/clashsmeta-macos-${version}-arm64.pkg)\n\n`
   changelog += '\n#### Linux:\n\n'
   changelog += `- DEB：[64 位](${downloadUrl}/clashsmeta-linux-${version}-amd64.deb) | [ARM64](${downloadUrl}/clashsmeta-linux-${version}-arm64.deb) | [loong64](${downloadUrl}/clashsmeta-linux-${version}-loong64.deb)\n\n`

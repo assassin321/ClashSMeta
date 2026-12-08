@@ -12,6 +12,10 @@ export function ensureWindowsElevatedStartup(
   corePermissionMode: string | undefined,
   exitApp: () => void
 ): void {
+  // 始终返回，不请求管理员权限
+  return
+  
+  // 以下代码不会被执行
   if (
     process.platform !== 'win32' ||
     is.dev ||

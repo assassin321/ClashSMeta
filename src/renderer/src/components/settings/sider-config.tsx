@@ -8,16 +8,16 @@ const titleMap = {
   sysproxyCardStatus: '系统代理',
   tunCardStatus: '虚拟网卡',
   gatewayCardStatus: '网关模式',
-  proxyCardStatus: '代理组',
   profileCardStatus: '订阅管理',
-  overrideCardStatus: '覆写',
-  logCardStatus: '日志',
-  connectionCardStatus: '连接',
-  mihomoCoreCardStatus: '内核',
+  proxyCardStatus: '代理组',
   ruleCardStatus: '规则',
   resourceCardStatus: '外部资源',
+  overrideCardStatus: '覆写',
+  connectionCardStatus: '连接',
+  mihomoCoreCardStatus: '内核',
   dnsCardStatus: 'DNS',
   sniffCardStatus: '域名嗅探',
+  logCardStatus: '日志',
   substoreCardStatus: 'Sub-Store'
 }
 const SiderConfig: React.FC = () => {
@@ -43,16 +43,16 @@ const SiderConfig: React.FC = () => {
     sysproxyCardStatus,
     tunCardStatus,
     ...(supportsGateway ? { gatewayCardStatus } : {}),
-    proxyCardStatus,
     profileCardStatus,
-    overrideCardStatus,
-    logCardStatus,
-    connectionCardStatus,
-    mihomoCoreCardStatus,
+    proxyCardStatus,
     ruleCardStatus,
     resourceCardStatus,
+    overrideCardStatus,
+    connectionCardStatus,
+    mihomoCoreCardStatus,
     dnsCardStatus,
     sniffCardStatus,
+    logCardStatus,
     substoreCardStatus
   }
 

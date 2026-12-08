@@ -22,7 +22,7 @@ if [ -d '/opt/clashsmeta/resources/files/sub-store-frontend' ]; then
     chmod -R go-w '/opt/clashsmeta/resources/files/sub-store-frontend' 2>/dev/null || true
 fi
 
-restore_clashsmeta_service_if_was_running() {
+restore_sparkle_service_if_was_running() {
     SERVICE_NAME='ClashSMetaService'
     STATE_FILE='/run/clashsmeta/service-was-running'
 
@@ -40,7 +40,7 @@ restore_clashsmeta_service_if_was_running() {
     fi
 }
 
-restore_clashsmeta_service_if_was_running
+restore_sparkle_service_if_was_running
 
 if hash update-mime-database 2>/dev/null; then
     update-mime-database /usr/share/mime || true

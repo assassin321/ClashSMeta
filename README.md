@@ -1,4 +1,4 @@
-<h1 align="center">ClashSMeta</h1>
+# ClashSMeta
 
 <h3 align="center">Another <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> GUI</h3>
 
@@ -17,6 +17,10 @@
 - [x] 通过 WebDAV 一键备份和恢复配置
 - [x] 强大的覆写功能，任意修订配置文件
 - [x] 深度集成 Sub-Store，轻松管理订阅
+
+## 开发
+
+本项目为自用，绝大部分 pr 可能都不会合并，你可以自行 fork 修改。
 
 ### 环境要求
 
@@ -48,7 +52,7 @@ ClashSMeta 基于 Electron + React + TypeScript 构建
 
 ```bash
 git clone https://github.com/assassin321/ClashSMeta.git
-cd ClashSMeta
+cd clashsmeta
 ```
 
 2. **安装依赖**
@@ -79,7 +83,7 @@ windows 开发时可能会出现页面白屏，关闭 tun（虚拟网卡）即�
 ### 项目结构
 
 ```
-ClashSMeta/
+clashsmeta/
 ├── src/
 │   ├── main/               # Electron 主进程
 │   │   ├── core/           # 内核管理
@@ -245,15 +249,12 @@ node --version
 - 修改类型定义后需要重启 TypeScript 服务
 - 预加载脚本修改后需要重启应用
 
-## 致谢
+## Star History
 
-ClashSMeta was based on or inspired by these projects and so on:
-
-- [xishang0128/sparkle](https://github.com/xishang0128/sparkle): Another Mihomo GUI. 
-- [mihomo-party-org/clash-party](https://github.com/mihomo-party-org/clash-party): Another Mihomo GUI.
-- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): A rule-based tunnel in Go.
-- [electron/electron](https://github.com/electron/electron): Build cross-platform desktop apps with JavaScript, HTML, and CSS.
-
-## 许可证
-
-GPL-3.0 License. See [License here](./LICENSE) for details.
+<a href="https://www.star-history.com/?repos=assassin321/ClashSMeta&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&theme=dark&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
+ </picture>
+</a>

@@ -5,7 +5,7 @@
 !define CLASHSMETA_MIN_TEMP_SPACE_MB 1024
 
 !macro customHeader
-  Var clashsmetaServiceWasRunning
+  Var sparkleServiceWasRunning
 !macroend
 
 !macro EnsureTempSpace
@@ -94,7 +94,7 @@
 
   ${If} $R1 != "stopped"
   ${AndIf} $R1 != "not-installed"
-    StrCpy $clashsmetaServiceWasRunning "true"
+    StrCpy $sparkleServiceWasRunning "true"
     DetailPrint "Stopping ClashSMeta service"
     nsExec::ExecToStack '"$SYSDIR\sc.exe" stop ClashSMetaService'
     Pop $R2
@@ -106,7 +106,7 @@
 
 !macro customInit
   !insertmacro EnsureTempSpace
-  StrCpy $clashsmetaServiceWasRunning "false"
+  StrCpy $sparkleServiceWasRunning "false"
   !insertmacro StopClashSMetaServiceIfRunning
 !macroend
 
@@ -115,7 +115,7 @@
     CreateShortcut "$DESKTOP\${PRODUCT_FILENAME}.lnk" "$INSTDIR\${PRODUCT_FILENAME}.exe"
   ${endIf}
 
-  ${If} $clashsmetaServiceWasRunning == "true"
+  ${If} $sparkleServiceWasRunning == "true"
     StrCpy $R1 "$INSTDIR\resources\files\clashsmeta-service.exe"
     ${If} ${FileExists} "$R1"
       DetailPrint "Starting ClashSMeta service: $R1"

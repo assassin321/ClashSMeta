@@ -9,7 +9,7 @@ chmod +s "$APP_PATH/Contents/Resources/sidecar/mihomo-alpha"
 
 /usr/bin/codesign --force --deep --sign - "$APP_PATH"
 
-restore_clashsmeta_service_if_was_running() {
+restore_sparkle_service_if_was_running() {
   SERVICE_BIN="$APP_PATH/Contents/Resources/files/clashsmeta-service"
   SERVICE_STATE_FILE="/tmp/clashsmeta-service-was-running"
 
@@ -23,6 +23,6 @@ restore_clashsmeta_service_if_was_running() {
   fi
 }
 
-restore_clashsmeta_service_if_was_running
+restore_sparkle_service_if_was_running
 
 exit 0

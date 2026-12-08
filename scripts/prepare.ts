@@ -268,6 +268,34 @@ async function downloadFile(url: string | URL | Request, path: fs.PathOrFileDesc
   console.log(`[INFO]: download finished "${url}"`)
 }
 
+/**
+ * 复制脚本文件到 extra/files 目录
+ */
+async function resolveScripts() {
+  const filesDir = path.join(cwd, 'extra', 'files')
+  const scriptsDir = path.join(cwd, 'scripts')
+  
+  // 确保 files 目录存在
+  fs.mkdirSync(filesDir, { recursive: true })
+  
+  // 从 scripts 目录复制 bat 文件到 extra/files 目录
+  if (fs.existsSync(scriptsDir)) {
+    const batFiles = fs.readdirSync(scriptsDir).filter(f => f.endsWith('.bat'))
+    if (batFiles.length === 0) {
+      console.warn('[WARN]: No .bat files found in scripts directory')
+      return
+    }
+    for (const file of batFiles) {
+      const sourcePath = path.join(scriptsDir, file)
+      const targetPath = path.join(filesDir, file)
+      fs.copyFileSync(sourcePath, targetPath)
+      console.log(`[INFO]: ${file} copied to extra/files/`)
+    }
+  } else {
+    console.warn('[WARN]: scripts directory not found at', scriptsDir)
+  }
+}
+
 const resolveMmdb = () =>
   resolveResource({
     file: 'country.mmdb',
@@ -439,6 +467,12 @@ const tasks: Task[] = [
     name: 'mihomo',
     func: () => getLatestReleaseVersion().then(() => resolveSidecar(mihomo())),
     retry: 5
+  },
+  {
+    name: 'scripts',
+    func: resolveScripts,
+    retry: 5,
+    winOnly: true
   },
   { name: 'mmdb', func: resolveMmdb, retry: 5 },
   { name: 'metadb', func: resolveMetadb, retry: 5 },
