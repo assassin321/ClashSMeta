@@ -1,11 +1,14 @@
-# ClashSMeta
+<h1 align="center">
+  <img src="./resources/icon.png" alt="Clash" width="128" />
+</h1>
+
+<h1 align="center">ClashSMeta</h1>
 
 <h3 align="center">Another <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> GUI</h3>
 
 <p align="center">
   <a href="https://github.com/assassin321/ClashSMeta/releases/latest"><img src="https://img.shields.io/github/v/release/assassin321/ClashSMeta?label=latest"></a>
   <a href="https://github.com/assassin321/ClashSMeta/releases/tag/rolling"><img src="https://img.shields.io/badge/-rolling-orange"></a>
-  <a href="https://t.me/+y7rcYjEKIiI1NzZl"><img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram"></a>
 </p>
 
 ## 特性
@@ -18,10 +21,6 @@
 - [x] 强大的覆写功能，任意修订配置文件
 - [x] 深度集成 Sub-Store，轻松管理订阅
 
-## 开发
-
-本项目为自用，绝大部分 pr 可能都不会合并，你可以自行 fork 修改。
-
 ### 环境要求
 
 - **Node.js**: >= 20.0.0 (推荐使用 LTS 版本)
@@ -31,6 +30,8 @@
 ### 技术架构
 
 ClashSMeta 基于 Electron + React + TypeScript 构建
+
+使用ClashSMeta的TUN Mode和Global Mode等功能需要获取管理员权限，没有进行提权配置则软件的某些功能不可用，运行install-elevate-task.bat以获取权限，运行uninstall-elevate-task.bat以取消授权。
 
 #### 前端技术栈
 
@@ -52,7 +53,7 @@ ClashSMeta 基于 Electron + React + TypeScript 构建
 
 ```bash
 git clone https://github.com/assassin321/ClashSMeta.git
-cd clashsmeta
+cd ClashSMeta
 ```
 
 2. **安装依赖**
@@ -83,7 +84,7 @@ windows 开发时可能会出现页面白屏，关闭 tun（虚拟网卡）即�
 ### 项目结构
 
 ```
-clashsmeta/
+ClashSMeta/
 ├── src/
 │   ├── main/               # Electron 主进程
 │   │   ├── core/           # 内核管理
@@ -249,12 +250,15 @@ node --version
 - 修改类型定义后需要重启 TypeScript 服务
 - 预加载脚本修改后需要重启应用
 
-## Star History
+## 致谢
 
-<a href="https://www.star-history.com/?repos=assassin321/ClashSMeta&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&theme=dark&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=assassin321/ClashSMeta&type=date&legend=top-left&sealed_token=8SxlRPbsElPsEs9Q_QZ1jaPSZ9Q5E8UAgzHopZ03eHbfFl-j7100-bjDDbbBm8YN5oxxkqEZ_9Mhx7Xc1wnzSyI9pduKkTQReWJaOyZnN3Q38CBRuQlYnDo4kkx7ExoYdyzZgiZo9_IAMeuRLxPozFwu-clyQSZ9oSxBvD8Ldxe8TzMJeY7x-onoQY7Y" />
- </picture>
-</a>
+ClashSMeta was based on or inspired by these projects and so on:
+
+- [xishang0128/sparkle](https://github.com/xishang0128/sparkle): Another Mihomo GUI. 
+- [mihomo-party-org/clash-party](https://github.com/mihomo-party-org/clash-party): Another Mihomo GUI.
+- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): A rule-based tunnel in Go.
+- [electron/electron](https://github.com/electron/electron): Build cross-platform desktop apps with JavaScript, HTML, and CSS.
+
+## 许可证
+
+GPL-3.0 License. See [License here](./LICENSE) for details.
