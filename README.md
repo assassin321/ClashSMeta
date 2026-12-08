@@ -31,7 +31,7 @@
 
 ClashSMeta 基于 Electron + React + TypeScript 构建
 
-使用ClashSMeta的TUN Mode和Global Mode等功能需要获取管理员权限，没有进行提权配置则软件的某些功能不可用，运行install-elevate-task.bat以获取权限，运行uninstall-elevate-task.bat以取消授权。
+使用软件的完整功能需要管理员权限，没有进行提权配置则软件的某些功能不可用。
 
 #### 前端技术栈
 

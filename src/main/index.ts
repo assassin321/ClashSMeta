@@ -261,8 +261,8 @@ export async function createWindow(appConfig?: AppConfig): Promise<void> {
     mainWindow = new BrowserWindow({
       minWidth: 800,
       minHeight: 600,
-      width: windowState.width,
-      height: windowState.height,
+      width: 800,
+      height: 600,
       x: windowState.x,
       y: windowState.y,
       show: false,
